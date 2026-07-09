@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RancangJudul.ID - Formulator Judul Penelitian Teknologi Pendidikan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Nav -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-primary-600 text-white p-2 rounded-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold bg-gradient-to-r from-primary-600 to-indigo-600 bg-clip-text text-transparent">RancangJudul.ID</span>
+                    <span class="text-xs block text-slate-400 font-medium">Asisten Judul Skripsi Teknologi Pendidikan S1</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-sm text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Format Standar Kurikulum Tekpen</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Side: Interactive Formulation Controls -->
+            <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            Formulator Komponen Judul
+                        </h2>
+                        <button onclick="resetInputs()" class="text-xs text-red-500 hover:text-red-700 font-semibold flex items-center gap-1 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.27 15" />
+                            </svg>
+                            Reset Pilihan
+                        </button>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- 1. Jenis Penelitian -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5 flex justify-between items-center">
+                                <span>1. Jenis Penelitian / Metode</span>
+                                <span id="method-badge" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">Belum Dipilih</span>
+                            </label>
+                            <select id="select-jenis" onchange="updateFormulation()" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white text-slate-800 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition outline-none">
+                                <option value="" disabled selected>Pilih Jenis Penelitian...</option>
+                                <option value="rnd">R&D (Research & Development / Pengembangan Media/Sistem)</option>
+                                <option value="kuantitatif">Kuantitatif (Eksperimen / Pengaruh / Korelasional)</option>
+                                <option value="kualitatif">Kualitatif / Evaluatif (Analisis Fenomena & Evaluasi)</option>
+                                <option value="ptk">Penelitian Tindakan Kelas (PTK / Tindakan Praktis)</option>
+                            </select>
+                            <p class="text-xs text-slate-400 mt-1" id="jenis-desc">Metode penelitian akan mengubah pola konstruksi kalimat pada judul.</p>
+                        </div>
+
+                        <!-- 2. Variabel X (Teknologi/Media) -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                2. Variabel X (Teknologi / Media Pembelajaran / Metode Pembelajaran)
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <select id="select-var-x" onchange="handleSelectXChange()" class="sm:col-span-2 rounded-xl border border-slate-300 px-4 py-3 bg-white text-slate-800 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition outline-none">
+                                    <option value="" disabled selected>Pilih dari Rekomendasi...</option>
+                                    <option value="Mobile Learning berbasis Gamification">Mobile Learning berbasis Gamifikasi</option>
+                                    <option value="Virtual Reality (VR) Interaktif">Virtual Reality (VR) Interaktif</option>
+                                    <option value="Aplikasi Adaptive Learning berbasis AI">Aplikasi Adaptive Learning berbasis AI</option>
+                                    <option value="Learning Management System (LMS) Moodle">Learning Management System (LMS) Moodle</option>
+                                    <option value="Platform Microlearning berbasis Infografis Video">Platform Microlearning berbasis Infografis Video</option>
+                                    <option value="Flipped Classroom terintegrasi Media Interaktif">Flipped Classroom terintegrasi Media Interaktif</option>
+                                    <option value="E-Module Interaktif 3D (Flipbook)">E-Module Interaktif 3D (Flipbook)</option>
+                                    <option value="Podcast Edukasi dan Konten Audio Spasial">Podcast Edukasi dan Konten Audio Spasial</option>
+                                    <option value="kustom">Tulis Kustom Variabel X...</option>
+                                </select>
+                                <input type="text" id="input-x-custom" placeholder="Ketik teknologi kustom..." oninput="updateFormulation()" class="rounded-xl border border-slate-300 px-4 py-3 text-slate-800 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition outline-none bg-slate-100" disabled>
+                            </div>
+                        </div>
+
+                        <!-- 3. Variabel Y (Dampak/Hasil Belajar) -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                3. Variabel Y (Aspek yang Dipengaruhi / Hasil Belajar / Dampak)
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <select id="select-var-y" onchange="handleSelectYChange()" class="sm:col-span-2 rounded-xl border border-slate-300 px-4 py-3 bg-white text-slate-800 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition outline-none">
+                                    <option value="" disabled selected>Pilih dari Rekomendasi...</option>
+                                    <option value="Motivasi Belajar dan Keterlibatan (Engagement) Siswa">Motivasi Belajar dan Keterlibatan (Engagement) Siswa</option>
+                                    <option value="Hasil Belajar Kognitif dan Retensi Memori">Hasil Belajar Kognitif dan Retensi Memori</option>
+                                    <option value="Kemandirian Belajar (Self-Directed Learning)">Kemandirian Belajar (Self-Directed Learning)</option>
+                                    <option value="Keterampilan Berpikir Kritis (Critical Thinking)">Keterampilan Berpikir Kritis (Critical Thinking)</option>
+                                    <option value="Kemampuan Kolaborasi dan Pemecahan Masalah">Kemampuan Kolaborasi dan Pemecahan Masalah</option>
+                                    <option value="Literasi Teknologi dan Kesiapan Digital">Literasi Teknologi dan Kesiapan Digital</option>
+                                    <option value="Efikasi Diri (Self-Efficacy) dalam Pemahaman Konsep">Efikasi Diri (Self-Efficacy) dalam Pemahaman Konsep</option>
+                                    <option value="kustom">Tulis Kustom Variabel Y...</option>
+                                </select>
+                                <input type="text" id="input-y-custom" placeholder="Ketik dampak kustom..." oninput="updateFormulation()" class="rounded-xl border border-slate-300 px-4 py-3 text-slate-800 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition outline-none bg-slate-100" disabled>
+                            </div>
+                        </div>
+
+                        <!-- 4. Konteks/Subjek -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                4. Konteks Penelitian (Mata Pelajaran, Jenjang, & Lokasi)
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <select id="select-konteks" onchange="handleSelectKonteksChange()" class="sm:col-span-2 rounded-xl border border-slate-300 px-4 py-3 bg-white text-slate-800 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition outline-none">
+                                    <option value="" disabled selected>Pilih dari Rekomendasi...</option>
+                                    <option value="pada Mata Pelajaran Matematika di SMP">Mata Pelajaran Matematika di SMP</option>
+                                    <option value="pada Mata Pelajaran Produktif Kompetensi Keahlian TKJ di SMK">Mata Pelajaran Produktif TKJ di SMK</option>
+                                    <option value="pada Siswa Kelas V Sekolah Dasar">Siswa Kelas V Sekolah Dasar</option>
+                                    <option value="pada Mahasiswa Semester Awal di Perguruan Tinggi">Mahasiswa Semester Awal di Perguruan Tinggi</option>
+                                    <option value="dalam Program Pelatihan Guru Sekolah Dasar">Program Pelatihan Guru Sekolah Dasar</option>
+                                    <option value="pada Komunitas Belajar Non-Formal / Luar Sekolah">Komunitas Belajar Non-Formal / Luar Sekolah</option>
+                                    <option value="kustom">Tulis Kustom Konteks...</option>
+                                </select>
+                                <input type="text" id="input-konteks-custom" placeholder="Ketik konteks kustom..." oninput="updateFormulation()" class="rounded-xl border border-slate-300 px-4 py-3 text-slate-800 shadow-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition outline-none bg-slate-100" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guidance Info Box -->
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-blue-800 flex items-start gap-2.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                        <span class="font-bold block mb-0.5">Panduan Penting Tekpen S1:</span>
+                        Pastikan instrumen validitas dari Variabel X (kualitas kelayakan teknologi) dan Variabel Y (efektivitas hasil) telah kamu persiapkan atau memiliki rujukan teoretis yang kuat.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Outputs & Saved List -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                
+                <!-- Formulation Output Area -->
+                <section class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-lg border border-indigo-900 relative overflow-hidden">
+                    <!-- Decorative blur -->
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-500/20 rounded-full filter blur-xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-indigo-500/20 rounded-full filter blur-xl"></div>
+
+                    <div class="relative z-10">
+                        <span class="text-[10px] tracking-wider uppercase font-bold text-primary-300 bg-primary-950/60 border border-primary-800 px-2.5 py-1 rounded-full inline-block mb-3">Live Rencana Judul Kamu</span>
+                        
+                        <!-- Empty State Inside Output -->
+                        <div id="output-placeholder" class="py-8 text-center text-slate-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-3 opacity-40 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
+                            <p class="text-sm">Silakan pilih komponen di sebelah kiri untuk merangkai usulan judul risetmu secara langsung.</p>
+                        </div>
+
+                        <!-- Real Live Formulations -->
+                        <div id="output-container" class="hidden space-y-4">
+                            <div>
+                                <h3 class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-widest">Opsi Judul Utama:</h3>
+                                <div id="constructed-title-1" class="text-lg font-bold leading-snug text-white bg-slate-800/40 border border-slate-700/30 p-4 rounded-xl shadow-inner min-h-16">
+                                    Judul akan terbentuk di sini...
+                                </div>
+                            </div>
+
+                            <div class="pt-1">
+                                <h3 class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-widest">Alternatif Judul (Variasi):</h3>
+                                <div id="constructed-title-2" class="text-sm font-semibold leading-normal text-slate-200 bg-slate-800/20 border border-slate-700/10 p-3.5 rounded-xl min-h-12">
+                                    Alternatif judul cadangan...
+                                </div>
+                            </div>
+
+                            <!-- Buttons to action -->
+                            <div class="grid grid-cols-2 gap-3 pt-3">
+                                <button onclick="copyCurrentTitle()" class="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2.5 px-4 rounded-xl border border-slate-700 transition">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                                    </svg>
+                                    Salin Judul
+                                </button>
+                                <button onclick="saveCurrentTitle()" class="flex items-center justify-center gap-1.5 bg-primary-600 hover:bg-primary-500 text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                                    </svg>
+                                    Simpan Draf
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Saved Titles Area -->
+                <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex-grow flex flex-col">
+                    <h2 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3 mb-4 flex items-center justify-between">
+                        <span class="flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                            Koleksi Draf Judul Kamu (<span id="saved-count">0</span>)
+                        </span>
+                        <button onclick="clearSaved()" class="text-xs text-slate-400 hover:text-red-500 transition">Hapus Semua</button>
+                    </h2>
+
+                    <!-- Empty List -->
+                    <div id="saved-empty" class="text-center py-8 text-slate-400 text-xs my-auto">
+                        Belum ada draf judul yang disimpan. Klik tombol "Simpan Draf" untuk menyematkannya di sini.
+                    </div>
+
+                    <!-- List Container -->
+                    <ul id="saved-list" class="space-y-3 max-h-[220px] overflow-y-auto pr-1 hidden">
+                        <!-- Dynamic LI elements go here -->
+                    </ul>
+                </section>
+
+                <!-- Academic Info Block -->
+                <section class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 text-slate-700">
+                    <h3 class="font-bold text-sm text-indigo-950 mb-1.5 flex items-center gap-1.5">
+                        💡 Tips Penting Pertahanan Skripsi:
+                    </h3>
+                    <ul class="text-xs space-y-2 text-indigo-900 list-disc list-inside">
+                        <li>Dosen penguji akan selalu mengecek <strong class="text-indigo-950">"State of the Art"</strong> (apa yang baru dari teknologi yang kamu tawarkan dibanding penelitian terdahulu).</li>
+                        <li>Pastikan alasan memilih platform di Variabel X logis sesuai dengan karakteristik target di Konteks Penelitian.</li>
+                    </ul>
+                </section>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Custom Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl border border-slate-800 text-sm font-semibold flex items-center gap-2 transform translate-y-24 opacity-0 transition duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="toast-message">Notifikasi Berhasil!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            <p>&copy; 2026 RancangJudul.ID. Dibuat khusus untuk mendukung kelulusan tepat waktu Mahasiswa S1 Teknologi Pendidikan Nusantara.</p>
+        </div>
+    </footer>
+
+    <!-- Core App Logic -->
+    <script>
+        // Store Saved titles in-memory
+        let savedTitles = [];
+
+        // Track custom input status
+        function handleSelectXChange() {
+            const selectX = document.getElementById('select-var-x');
+            const inputX = document.getElementById('input-x-custom');
+            
+            if (selectX.value === 'kustom') {
+                inputX.disabled = false;
+                inputX.classList.remove('bg-slate-100');
+                inputX.classList.add('bg-white');
+                inputX.focus();
+            } else {
+                inputX.disabled = true;
+                inputX.value = '';
+                inputX.classList.add('bg-slate-100');
+                inputX.classList.remove('bg-white');
+            }
+            updateFormulation();
+        }
+
+        function handleSelectYChange() {
+            const selectY = document.getElementById('select-var-y');
+            const inputY = document.getElementById('input-y-custom');
+            
+            if (selectY.value === 'kustom') {
+                inputY.disabled = false;
+                inputY.classList.remove('bg-slate-100');
+                inputY.classList.add('bg-white');
+                inputY.focus();
+            } else {
+                inputY.disabled = true;
+                inputY.value = '';
+                inputY.classList.add('bg-slate-100');
+                inputY.classList.remove('bg-white');
+            }
+            updateFormulation();
+        }
+
+        function handleSelectKonteksChange() {
+            const selectKonteks = document.getElementById('select-konteks');
+            const inputKonteks = document.getElementById('input-konteks-custom');
+            
+            if (selectKonteks.value === 'kustom') {
+                inputKonteks.disabled = false;
+                inputKonteks.classList.remove('bg-slate-100');
+                inputKonteks.classList.add('bg-white');
+                inputKonteks.focus();
+            } else {
+                inputKonteks.disabled = true;
+                inputKonteks.value = '';
+                inputKonteks.classList.add('bg-slate-100');
+                inputKonteks.classList.remove('bg-white');
+            }
+            updateFormulation();
+        }
+
+        // Generate Formula logic
+        function updateFormulation() {
+            const jenis = document.getElementById('select-jenis').value;
+            
+            // Get value from select or custom input
+            let x = document.getElementById('select-var-x').value;
+            if (x === 'kustom') {
+                x = document.getElementById('input-x-custom').value.trim();
+            }
+            
+            let y = document.getElementById('select-var-y').value;
+            if (y === 'kustom') {
+                y = document.getElementById('input-y-custom').value.trim();
+            }
+            
+            let konteks = document.getElementById('select-konteks').value;
+            if (konteks === 'kustom') {
+                konteks = document.getElementById('input-konteks-custom').value.trim();
+            }
+
+            const placeholder = document.getElementById('output-placeholder');
+            const container = document.getElementById('output-container');
+            const badge = document.getElementById('method-badge');
+            const desc = document.getElementById('jenis-desc');
+
+            // If some values are not set, return
+            if (!jenis || !x || !y || !konteks) {
+                placeholder.classList.remove('hidden');
+                container.classList.add('hidden');
+                badge.innerText = "Belum Lengkap";
+                badge.className = "text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-medium";
+                return;
+            }
+
+            placeholder.classList.add('hidden');
+            container.classList.remove('hidden');
+
+            let title1 = "";
+            let title2 = "";
+
+            // Format standard context prefix
+            let cleanKonteks = konteks;
+            if (!konteks.toLowerCase().startsWith('pada') && !konteks.toLowerCase().startsWith('dalam') && !konteks.toLowerCase().startsWith('di')) {
+                cleanKonteks = "pada " + konteks;
+            }
+
+            // Construct based on Method
+            if (jenis === 'rnd') {
+                badge.innerText = "R&D (Pengembangan)";
+                badge.className = "text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-medium";
+                desc.innerText = "Fokus pada merancang produk baru dan memvalidasi kelayakannya ke sasaran.";
+
+                title1 = `Pengembangan ${x} untuk Meningkatkan ${y} ${cleanKonteks}`;
+                title2 = `Desain dan Implementasi ${x} Berbasis Kurikulum Baru guna Menstimulus ${y} ${cleanKonteks}`;
+            } 
+            else if (jenis === 'kuantitatif') {
+                badge.innerText = "Kuantitatif (Eksperimen)";
+                badge.className = "text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium";
+                desc.innerText = "Fokus pada pengujian statistik dari pengaruh media X terhadap capaian Y.";
+
+                title1 = `Pengaruh Pemanfaatan ${x} Terhadap Peningkatan ${y} ${cleanKonteks}`;
+                title2 = `Efektivitas Penggunaan ${x} dalam Mendorong Penguatan ${y} ${cleanKonteks}: Studi Eksperimen Semu`;
+            } 
+            else if (jenis === 'kualitatif') {
+                badge.innerText = "Kualitatif (Evaluatif)";
+                badge.className = "text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-medium";
+                desc.innerText = "Fokus pada eksplorasi persepsi, hambatan, tantangan, atau kepuasan pengguna.";
+
+                title1 = `Analisis Hambatan dan Persepsi Pengguna dalam Penerapan ${x} untuk Mendukung ${y} ${cleanKonteks}`;
+                title2 = `Studi Eksploratif Implementasi Pembelajaran Berbantuan ${x} Terhadap Dinamika ${y} ${cleanKonteks}`;
+            } 
+            else if (jenis === 'ptk') {
+                badge.innerText = "Tindakan Kelas (PTK)";
+                badge.className = "text-xs px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 font-medium";
+                desc.innerText = "Fokus pada perbaikan pembelajaran di kelas secara langsung dan siklikal.";
+
+                title1 = `Upaya Meningkatkan ${y} Melalui Penerapan ${x} ${cleanKonteks}`;
+                title2 = `Pemanfaatan ${x} Guna Memperbaiki Kualitas Interaksi Pembelajaran dan ${y} ${cleanKonteks}`;
+            }
+
+            // Apply casing to output (Capitalize words properly, keeping standard prepositions in lowercase)
+            document.getElementById('constructed-title-1').innerText = capitalizeTitle(title1);
+            document.getElementById('constructed-title-2').innerText = capitalizeTitle(title2);
+        }
+
+        // String helper to capitalize titles elegantly
+        function capitalizeTitle(str) {
+            const prepositions = ['di', 'ke', 'dari', 'pada', 'dalam', 'dan', 'atau', 'untuk', 'terhadap', 'melalui', 'guna', 'dengan', 'yang', 'sebagai', 'pada', 'untuk', 'serta'];
+            return str
+                .split(' ')
+                .map((word, index) => {
+                    // Always capitalize first word
+                    if (index === 0) return word.charAt(0).toUpperCase() + word.slice(1);
+                    
+                    // Keep prepositions and certain words in lowercase if they are not the first word
+                    if (prepositions.includes(word.toLowerCase())) {
+                        return word.toLowerCase();
+                    }
+                    
+                    // Handle words with brackets like (VR) or (LMS)
+                    if (word.startsWith('(')) {
+                        return '(' + word.charAt(1).toUpperCase() + word.slice(2);
+                    }
+                    
+                    return word.charAt(0).toUpperCase() + word.slice(1);
+                })
+                .join(' ');
+        }
+
+        // Copy Title to Clipboard using standard compliant method for iframes
+        function copyCurrentTitle() {
+            const textToCopy = document.getElementById('constructed-title-1').innerText;
+            
+            // Create a temporary textarea element
+            const el = document.createElement('textarea');
+            el.value = textToCopy;
+            el.setAttribute('readonly', '');
+            el.style.position = 'absolute';
+            el.style.left = '-9999px';
+            document.body.appendChild(el);
+            el.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast("Judul berhasil disalin ke clipboard!");
+                } else {
+                    showToast("Gagal menyalin judul.");
+                }
+            } catch (err) {
+                showToast("Terjadi kesalahan sistem saat menyalin.");
+            }
+            
+            document.body.removeChild(el);
+        }
+
+        // Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            
+            // Slide in
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            // Slide out after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Save Current Title to Local List
+        function saveCurrentTitle() {
+            const title = document.getElementById('constructed-title-1').innerText;
+            const method = document.getElementById('method-badge').innerText;
+
+            if (!title || title.includes("Judul akan terbentuk")) {
+                showToast("Formulasikan judul terlebih dahulu sebelum menyimpan!");
+                return;
+            }
+
+            // Avoid duplicates
+            if (savedTitles.some(item => item.title === title)) {
+                showToast("Judul ini sudah ada dalam koleksi Anda.");
+                return;
+            }
+
+            savedTitles.push({ title, method });
+            updateSavedListUI();
+            showToast("Judul berhasil disimpan ke daftar draf!");
+        }
+
+        // Update UI of saved list
+        function updateSavedListUI() {
+            const emptyElement = document.getElementById('saved-empty');
+            const listElement = document.getElementById('saved-list');
+            const countElement = document.getElementById('saved-count');
+
+            countElement.innerText = savedTitles.length;
+
+            if (savedTitles.length === 0) {
+                emptyElement.classList.remove('hidden');
+                listElement.classList.add('hidden');
+                return;
+            }
+
+            emptyElement.classList.add('hidden');
+            listElement.classList.remove('hidden');
+
+            // Render elements
+            listElement.innerHTML = '';
+            savedTitles.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = "bg-slate-50 border border-slate-200 p-3.5 rounded-xl flex flex-col justify-between gap-2.5 hover:shadow-sm transition";
+                li.innerHTML = `
+                    <div>
+                        <span class="text-[9px] px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold uppercase tracking-wider mb-1 inline-block">${item.method}</span>
+                        <p class="text-xs font-semibold text-slate-800 leading-normal">${item.title}</p>
+                    </div>
+                    <div class="flex justify-end gap-2 text-[11px] font-bold border-t border-slate-200/50 pt-2">
+                        <button onclick="copySpecificTitle(${index})" class="text-primary-600 hover:text-primary-800 flex items-center gap-1 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1" />
+                            </svg>
+                            Salin
+                        </button>
+                        <span class="text-slate-300">|</span>
+                        <button onclick="deleteSpecificTitle(${index})" class="text-red-500 hover:text-red-700 transition">
+                            Hapus
+                        </button>
+                    </div>
+                `;
+                listElement.appendChild(li);
+            });
+        }
+
+        // Copy item from list
+        function copySpecificTitle(index) {
+            const textToCopy = savedTitles[index].title;
+            const el = document.createElement('textarea');
+            el.value = textToCopy;
+            el.setAttribute('readonly', '');
+            el.style.position = 'absolute';
+            el.style.left = '-9999px';
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast("Judul tersimpan disalin!");
+        }
+
+        // Delete item from list
+        function deleteSpecificTitle(index) {
+            savedTitles.splice(index, 1);
+            updateSavedListUI();
+            showToast("Draf berhasil dihapus.");
+        }
+
+        // Clear all saved titles
+        function clearSaved() {
+            if (savedTitles.length === 0) return;
+            savedTitles = [];
+            updateSavedListUI();
+            showToast("Semua draf koleksi berhasil dihapus.");
+        }
+
+        // Reset Inputs
+        function resetInputs() {
+            document.getElementById('select-jenis').value = '';
+            document.getElementById('select-var-x').value = '';
+            document.getElementById('select-var-y').value = '';
+            document.getElementById('select-konteks').value = '';
+
+            const inputX = document.getElementById('input-x-custom');
+            inputX.disabled = true;
+            inputX.value = '';
+            inputX.classList.add('bg-slate-100');
+
+            const inputY = document.getElementById('input-y-custom');
+            inputY.disabled = true;
+            inputY.value = '';
+            inputY.classList.add('bg-slate-100');
+
+            const inputKonteks = document.getElementById('input-konteks-custom');
+            inputKonteks.disabled = true;
+            inputKonteks.value = '';
+            inputKonteks.classList.add('bg-slate-100');
+
+            updateFormulation();
+            showToast("Pilihan dibersihkan.");
+        }
+    </script>
+</body>
+</html>
